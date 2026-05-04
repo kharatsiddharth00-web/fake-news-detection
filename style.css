@@ -1,0 +1,104 @@
+/* 🔥 Background Image */
+body {
+    font-family: Arial;
+    margin: 0;
+    background: url("https://images.unsplash.com/photo-1504711434969-e33886168f5c") no-repeat center center/cover;
+    height: 100vh;
+    color: white;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: -1;
+}
+
+/* Glass container */
+.container {
+    width: 60%;
+    margin: auto;
+    margin-top: 40px;
+    padding: 30px;
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+/* Heading */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Textarea */
+textarea {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+}
+
+/* Button */
+button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #22c55e, #4ade80);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* Result */
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: rgba(0,0,0,0.6);
+    border-radius: 10px;
+}
+
+/* 🔥 Live News */
+.live-section {
+    margin-top: 30px;
+}
+
+.news-item {
+    background: rgba(0,0,0,0.6);
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.news-item:hover {
+    background: rgba(34,197,94,0.7);
+    transform: scale(1.02);
+}
+
+/* History */
+.history {
+    margin-top: 30px;
+    text-align: left;
+}
+
+.history-card {
+    background: rgba(0,0,0,0.6);
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}

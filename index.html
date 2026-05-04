@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🧠 Fake News Detection System</h1>
+
+    <form action="/predict" method="post">
+        <textarea name="news" placeholder="Paste news article here..."></textarea>
+        <button type="submit">Analyze News</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>{{ prediction }}</h2>
+        <p>Confidence: {{ confidence }}%</p>
+        <p><b>Keywords:</b> {{ keywords }}</p>
+    </div>
+    {% endif %}
+
+    <!-- 🔥 LIVE NEWS SECTION -->
+    <div class="live-section">
+        <h3>📰 Live News (Click to Analyze)</h3>
+
+        {% for news in live_news %}
+            <div class="news-item" onclick="fillText(`{{ news }}`)">
+                {{ news }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- 📊 HISTORY -->
+    <div class="history">
+        <h3>📊 Recent Checks</h3>
+        {% for item in history %}
+            <div class="history-card">
+                <p>{{ item.text }}</p>
+                <span>{{ item.prediction }} ({{ item.confidence }}%)</span>
+                <small>{{ item.time }}</small>
+            </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+function fillText(text) {
+    document.querySelector("textarea").value = text;
+}
+</script>
+
+</body>
+</html>
